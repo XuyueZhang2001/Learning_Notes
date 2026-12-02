@@ -8,7 +8,7 @@
 | --- | --- |
 | $`x`$ | 题目或提示词（prompt） |
 | $`y=(y_1,\ldots,y_T)`$ | 一条完整回答，包含 $`T`$ 个 token |
-| $`y_{<t},\ s_t=(x,y_{<t})`$ | 生成第 $`t`$ 个 token 前的回答前缀和完整上下文 |
+| $`y_{\lt t},\ s_t=(x,y_{\lt t})`$ | 生成第 $`t`$ 个 token 前的回答前缀和完整上下文 |
 | $`\pi_\theta(y_t\mid s_t)`$ | 当前策略在该上下文下给指定 token 的条件概率 |
 | $`\pi_\theta(y\mid x)`$ | 当前策略生成整条指定回答的概率 |
 
@@ -34,7 +34,7 @@ SFT 从「题目 $`x`$ + 示范回答 $`y^\star`$」学习。每个监督位置�
 \mathcal L_{\mathrm{SFT}}(\theta)
 =-\mathbb E_{(x,y^\star)\sim\mathcal D}
 \left[\sum_{t=1}^{|y^\star|}
-\log \pi_\theta(y_t^\star\mid x,y_{<t}^\star)\right].
+\log \pi_\theta(y_t^\star\mid x,y_{\lt t}^\star)\right].
 ```
 
 如果示范包含完整推导，各步推导都能提供监督。如果示范只包含最终答案，直接监督就集中在答案的 token 上。上式写的是对回答 token 求和，实际训练也常对有效监督 token 取平均。
@@ -52,7 +52,7 @@ SFT 从「题目 $`x`$ + 示范回答 $`y^\star`$」学习。每个监督位置�
 ```math
 y_i\sim \pi_{\mathrm{gen}}(\cdot\mid x),\qquad
 \mathcal D_{\mathrm{keep}}
-=\bigl\{(x,y_i):\operatorname{ans}(y_i)=a^\star(x)\bigr\}.
+=\bigl\{(x,y_i):\mathrm{ans}(y_i)=a^\star(x)\bigr\}.
 ```
 
 ```math
@@ -97,7 +97,7 @@ D_{\mathrm{KL}}\!\left(\pi_\theta(\cdot\mid x)\,\|\,\pi_{\mathrm{ref}}(\cdot\mid
 RLVR 用可自动验证的规则给奖励。例如，数学题可以检查提取出的答案是否匹配标准答案：
 
 ```math
-r_{\mathrm{ver}}(x,y)=\mathbf 1\{\operatorname{ans}(y)=a^\star(x)\},\qquad
+r_{\mathrm{ver}}(x,y)=\mathbf 1\{\mathrm{ans}(y)=a^\star(x)\},\qquad
 J_{\mathrm{RLVR}}(\theta)
 =\mathbb E_{x,\,y\sim\pi_\theta(\cdot\mid x)}[r_{\mathrm{ver}}(x,y)].
 ```
@@ -168,7 +168,7 @@ TD 残差 $`\delta_t`$ 比较「执行动作后得到的即时奖励加下一状
 
 ```math
 \rho_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\mathrm{old}}(a_t\mid s_t)},\qquad
-C(\rho,A)=\min\bigl(\rho A,\,\operatorname{clip}(\rho,1-\epsilon,1+\epsilon)A\bigr).
+C(\rho,A)=\min\bigl(\rho A,\,\mathrm{clip}(\rho,1-\epsilon,1+\epsilon)A\bigr).
 ```
 
 ```math
